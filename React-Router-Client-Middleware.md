@@ -16,7 +16,7 @@ Declarative 모드는 기본적인 라우팅에 대한 기능만 제공하고, D
 ## Auth Middleware 설계
 구글 로그인에 성공했고, 회원가입까지 완료한 회원이 아니면 /dashboard에 접근했을 떄 모두 /login으로 리다이렉트.
 ESM에서 모듈의 top-level variable은 Module Environment Record에 저장됨.
-initialAuthCheckPromise가 새로고침하지 않은 한 계속 유지됨.
+initialAuthCheckPromise는 새로고침하지 않은 한 계속 유지됨.
 
 ```typescript
 let initialAuthCheckPromise: Promise<AuthSessionStatus> | null = null
