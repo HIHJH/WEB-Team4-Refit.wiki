@@ -13,4 +13,47 @@ Declarative 모드는 기본적인 라우팅에 대한 기능만 제공하고, D
 ## Client Middleware
 전통적인 서버 미들웨어가 HTTP 요청을 가로채는 것과 유사하게, 클라이언트 미들웨어는 브라우저 내부의 내비게이션 과정을 가로챕니다. 페이지를 이동할 때마다 인증 체크, 로깅, 데이터 가공 등의 작업을 개별 페이지(loader)마다 작성하지 않고 한곳에서 처리할 수 있습니다. loader가 실행되기 **전(Before)**과 후(After) 모두에 관여할 수 있습니다. 위 예제 코드의 await next()가 그 증거입니다.
 
+## Auth Middleware 설계
+구글 로그인에 성공했고, 회원가입까지 완료한 회원이 아니면 /dashboard에 접근했을 떄 모두 /login으로 리다이렉트.
+ESM에서 모듈의 top-level variable은 Module Environment Record에 저장됨.
+initialAuthCheckPromise가 새로고침하지 않은 한 계속 유지됨.
 
+```typescript
+let initialAuthCheckPromise: Promise<AuthSessionStatus> | null = null
+const validateAuthOnce = async (): Promise<AuthSessionStatus> => {
+  const sessionStatus = getAuthSessionStatus()
+  if (sessionStatus !== 'unknown') return sessionStatus
+
+  /* 
+    Promise에 대한 in-flight 캐시
+  */
+  if (initialAuthCheckPromise) return initialAuthCheckPromise
+
+  initialAuthCheckPromise = (async () => {
+    try {
+      const response = await reissue()
+      const isNeedSignUp = response.result?.isNeedSignUp ?? true
+      /* 
+        isNeedSignUp이 false인 경우는 구글 가입 완료 && 서비스 회원가입 완료
+        isNeedSignUp이 true인 경우는 구글 가입 완료 && 서비스 회원가입 미완료
+      */
+      if (isNeedSignUp === false) {
+        markAuthenticated()
+        return 'authenticated'
+      }
+
+      markSignupRequired()
+      return 'signup_required'
+    } catch (error) {
+      markUnauthenticated()
+      console.error(error)
+      return 'unauthenticated'
+    } finally {
+      initialAuthCheckPromise = null
+    }
+  })()
+
+  return initialAuthCheckPromise
+}
+
+```
