@@ -34,7 +34,13 @@ Gemini said
 엔진 비활성화: 폰의 'Google 앱'이 절전 모드이거나 백그라운드에서 제한된 경우입니다.
 
 
-
+충돌나는거
 <img width="1060" height="844" alt="image" src="https://github.com/user-attachments/assets/3c7ef24d-fe1c-4b59-a443-1d34ea748e2f" />
+
+충돌 x
+<img width="528" height="388" alt="Screenshot 2026-02-18 at 2 12 47 AM" src="https://github.com/user-attachments/assets/28ec16c0-23ff-4783-8bf2-7a0ddffe870b" />
+
+안드/삼성브라우저, 크롬 모두에서 충돌확인.
+안드 전체에서 실제 사운드와관련없는 record 애니메이션 넣는걸로
 
 
