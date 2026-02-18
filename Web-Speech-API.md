@@ -1,5 +1,6 @@
 https://developer.chrome.com/blog/voice-driven-web-apps-introduction-to-the-web-speech-api
 https://github.com/googlearchive/webplatform-samples/blob/master/webspeechdemo/webspeechdemo.html
+https://github.com/JamesBrill/react-speech-recognition
 
 서비스 및 오디오 시작 단계
 * onstart: 음성 인식 서비스가 공식적으로 시작된 시점입니다. 마이크 사용이 승인되고 인스턴스가 활성화되면 가장 먼저 호출됩니다.
