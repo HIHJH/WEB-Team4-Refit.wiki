@@ -39,3 +39,14 @@ Every SKILL.md consists of:
 
 - **Frontmatter** (YAML): Contains `name` and `description` fields (required), plus optional fields like `license`, `metadata`, and `compatibility`. Only `name` and `description` are read by Claude to determine when the skill triggers, so be clear and comprehensive about what the skill is and when it should be used. The `compatibility` field is for noting environment requirements (target product, system packages, etc.) but most skills don't need it.
 - **Body** (Markdown): Instructions and guidance for using the skill. Only loaded AFTER the skill triggers (if at all).
+
+
+
+
+
+
+https://www.youtube.com/watch?v=rcRS8-7OgBo
+https://claude.com/blog/skills
+2025년 claude가 만들어서 연말에 open standard (https://agentskills.io/home).
+
+
