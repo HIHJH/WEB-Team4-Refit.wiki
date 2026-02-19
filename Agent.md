@@ -1,5 +1,24 @@
 human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 제약을 만드는 것은 어느정도의 불편함이 따릅니다. 규모가 충분히 커지지 않은 상황에서는 오버 엔지니어링이 될 수도 있고요. 하지만 agent의 입장에서는 제약이 구체적일수록 좋습니다. reasoning 능력과 context를 아낄 수 있고, 이는 더 좋은 아웃풋과 비용절감으로 이어집니다.
 
+## 룰 
+- 26) Start Features in Plan Mode
+  - Claude가 코드를 읽을 수는 있지만 수정할 수는 없음. 리스크를 줄여줌. 
+- 27) 컨텍스트가 너무 많아지면 /clear로 초기화
+- 28) Persist before ending sessions.
+  - Session은 임시지만, CLAUDE.md는 permanent 함. 세션이 끝날 때는 CLAUDE.md를 항상 업데이트 시켜줘야 함.
+
+## 제일 중요한 것들 
+### 컨텍스트 관리가 제일 중요하다
+### Constraint 를 주는 게 중요
+### 워크플로우 확립 -> CLAUDE.md 갱신 
+
+
+
+
+
+------------------------------------------------------------------------------------
+
+
 https://www.youtube.com/watch?v=BJjsfNO5JTo
 https://openai.com/index/harness-engineering/
 에서 괜찮은 내용들 건져왔음
