@@ -11,6 +11,7 @@ human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 �
 ### 컨텍스트 관리가 제일 중요하다
 ### Constraint 를 주는 게 중요
 ### 워크플로우 확립 -> CLAUDE.md 갱신 
+### Lazy Load context. index at root pointing to subdirectory docs. Claude loads detail only when loaded
 
 
 
