@@ -1,3 +1,6 @@
+human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 제약을 만드는 것은 어느정도의 불편함이 따릅니다. 규모가 충분히 커지지 않은 상황에서는 오버 엔지니어링이 될 수도 있고요. 하지만 agent의 입장에서는 제약이 구체적일수록 좋습니다. reasoning 능력과 context를 아낄 수 있고, 이는 더 좋은 아웃풋과 비용절감으로 이어집니다.
+
+https://www.youtube.com/watch?v=BJjsfNO5JTo
 https://openai.com/index/harness-engineering/
 에서 괜찮은 내용들 건져왔음
 
