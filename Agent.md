@@ -6,12 +6,19 @@ human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 �
 - 27) 컨텍스트가 너무 많아지면 /clear로 초기화
 - 28) Persist before ending sessions.
   - Session은 임시지만, CLAUDE.md는 permanent 함. 세션이 끝날 때는 CLAUDE.md를 항상 업데이트 시켜줘야 함.
+- 48) auto-format with posttool use. Never commit ugly codes.
+- Skills = recurring workflows
+- MD 구조를 잡고 난후에는 Commands/skills를 직접 타이핑 X. AI한태 전적으로 맡기기.
+- Spec First.
+- /chrome connects browser
 
 ## 제일 중요한 것들 
-### 컨텍스트 관리가 제일 중요하다
-### Constraint 를 주는 게 중요
-### 워크플로우 확립 -> CLAUDE.md 갱신 
-### Lazy Load context. index at root pointing to subdirectory docs. Claude loads detail only when loaded
+#### 컨텍스트 관리가 제일 중요하다
+#### Constraint 를 주는 게 중요
+#### 워크플로우 확립 -> CLAUDE.md 갱신 
+#### Lazy Load context. index at root pointing to subdirectory docs. Claude loads detail only when loaded
+#### MD에 Verification에 잘 주는 것이 중요함. Test, lint, type check 
+
 
 
 
