@@ -1,4 +1,12 @@
+## 공통
+[[그라운드 룰]]
+<br>
+[[Git 컨벤션 (커밋, 이슈, PR)]]
+<br>
+[[브랜치 전략]]
+
 ## 개발 문서
+### FE
 <details open>
 <summary><b>기술적 도전</b></summary>
 
@@ -15,14 +23,24 @@
 [[트러블 슈팅 template]]
 </details>
 
-## 팀 문화
-[[그라운드 룰]]
-<br>
-[[Git 컨벤션 (커밋, 이슈, PR)]]
-<br>
-[[브랜치 전략]]
+### BE
+<details open>
+<summary><b>기술적 도전</b></summary>
 
-## 그룹 기록
+[[기술적 도전 template]]
+</details>
+<details open>
+<summary><b>위키와 학습정리</b></summary>
+
+[[학습 정리 template]]
+</details>
+<details open>
+<summary><b>트러블슈팅</b></summary>
+
+[[트러블 슈팅 template]]
+</details>
+
+## 팀 기록
 <details open>
 <summary><b>회의록</b></summary>
 
