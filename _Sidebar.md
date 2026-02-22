@@ -12,11 +12,13 @@
 
 [[기술적 도전 template]]
 </details>
+
 <details open>
 <summary><b>위키와 학습정리</b></summary>
 
 [[학습 정리 template]]
 </details>
+
 <details open>
 <summary><b>트러블슈팅</b></summary>
 
@@ -29,11 +31,14 @@
 
 [[기술적 도전 template]]
 </details>
+
 <details open>
 <summary><b>위키와 학습정리</b></summary>
-
+[[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
+<br>
 [[학습 정리 template]]
 </details>
+
 <details open>
 <summary><b>트러블슈팅</b></summary>
 
@@ -45,6 +50,7 @@
 <summary><b>회의록</b></summary>
 
 </details>
+
 <details open>
 <summary><b>회고</b></summary>
 
