@@ -22,7 +22,7 @@ Harness가 실행을 담당하고, Context가 사고를 담당한다면, Skills�
 반복되는 작업을 매번 자연어로 새롭게 지시하는 대신, 모듈화된 Skills 형태로 기능을 정의하면, 복잡한 시스템에서도 일정한 품질의 결과물을 빠르게 생산할 수 있어요.
 
 
-## CLAUDE.md, Context의 핵심
+## CLAUDE.md, Context 관리의 핵심
 CLAUDE.md는 Claude Code가 모든 세션 시작 시 자동으로 읽는 파일이에요. 코드베이스에 CLAUDE.md가 존재하면, Claude Code는 해당 파일의 내용을 기본 Context로 포함하고 작업을 수행해요. 따라서 매번 동일한 규칙을 프롬프트에 반복해서 작성할 필요가 없고, 일종의 프로젝트 단위 영구 메모리처럼 동작해요.
 
 ### CLAUDE.md는 가벼워야 한다
