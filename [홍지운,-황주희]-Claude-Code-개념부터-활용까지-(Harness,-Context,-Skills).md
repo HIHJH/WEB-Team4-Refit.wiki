@@ -28,7 +28,7 @@ CLAUDE.md는 Claude Code가 모든 세션 시작 시 자동으로 읽는 파일�
 ### CLAUDE.md는 가벼워야 한다
 앞에서 적재적소에 필요한 정보만을 선별해 Context에 넣는 게 중요하다고 했었는데요. 이 원칙은 CLAUDE.md에도 그대로 적용돼요.
 
-프로젝트 루트의 CLAUDE.md에는 프로젝트 전역적으로 적용되는 최소한의 규칙만 담고, 작업 단위로 달라질 수 있는 세부 맥락이나 일시적인 정보는 포함하지 않는 게 좋아요. 리핏 팀은 다음과 같이 Context를 관리하고 있어요.
+프로젝트 루트의 CLAUDE.md에는 프로젝트 전역적으로 적용되는 최소한의 규칙만 담고, 작업 단위로 달라질 수 있는 세부 맥락이나 일시적인 정보는 포함하지 않는 게 좋아요. 리핏 팀은 다음과 같이 CLAUDE.md를 관리하고 있어요.
 
 ```md
 ### Reference Docs
@@ -43,6 +43,8 @@ CLAUDE.md는 Claude Code가 모든 세션 시작 시 자동으로 읽는 파일�
 - [Feature: Retro](.claude/docs/features/retro.md) — 질문별 회고 + KPT, STAR 분석, 스크랩
 - [Feature: Mobile](.claude/docs/features/mobile.md) — 모바일 녹음, Web Speech API
 ```
+
+문서 구조는 다음과 같아요.
 ```
 CLAUDE.md                 
 .claude/
