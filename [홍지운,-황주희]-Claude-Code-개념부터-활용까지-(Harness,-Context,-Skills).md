@@ -31,7 +31,7 @@ CLAUDE.md는 Claude Code가 세션을 시작할 때 항상 읽는 파일이에�
 #### CLAUDE.md는 가볍게
 CLAUDE.md는 항상 로딩되는 파일이기 때문에, 가능한 한 가볍게 유지하는 것이 중요해요. 모든 정보를 한 곳에 몰아넣기 보다는, 프로젝트 전반에 공통으로 적용되는 최소한의 규칙만 담는 것이 좋아요.
 
-리핏 팀에서는 CLAUDE.md를 인덱스 파일처럼 활용하고 있어요. 모든 세부 내용을 직접 담기보다는, 필요한 문서로 연결해주는 목차 역할만 수행하도록 구성했어요.
+리핏 프론트엔드 팀에서는 CLAUDE.md를 인덱스 파일처럼 활용하고 있어요. 모든 세부 내용을 직접 담기보다는, 필요한 문서로 연결해주는 목차 역할만 수행하도록 구성했어요.
 ```md
 <!-- CLAUDE.md의 일부 -->
 ### Reference Docs
@@ -62,19 +62,40 @@ CLAUDE.md는 항상 로딩되는 파일이기 때문에, 가능한 한 가볍게
 CLAUDE.md   
 ```
 
-이렇게 설계하면 기본 Context는 항상 가볍게 유지하고, 특정 작업을 수행할 때만 필요한 세부 문서를 선택적으로 참조할 수 있어요. 또한, 불필요한 정보가 로드되지 않기 때문에 모델의 사고가 분산되는 것도 자연스럽게 방지할 수 있어요. Claude Code의 Best Practices가 더 궁금하시다면 [공식 문서](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md)를 참고해주세요.
+이렇게 설계하면 기본 Context는 항상 가볍게 유지하면서, 특정 작업을 수행할 때만 필요한 세부 문서를 선택적으로 참조할 수 있어요. `/init` 명령어로 거대한 CLAUDE.md를 만들고, 점진적으로 분리해보세요. Claude Code의 Best Practices가 더 궁금하다면 [공식 문서](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md)를 참고해주세요.
 
-## Skills
-리핏 팀에서는 ~개의 스킬을 사용하고 있어요.
-agent-browser
-vercel-react-best-practices
-web-design-guidelines
-wrap
+## 유용한 Skills 소개
+리핏 프론트엔드 팀에서는 다음 Skills를 적극적으로 활용했어요.
 
+#### /web-design-guidelines
+- UI 코드를 [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) 기준으로 리뷰해주는 스킬
+- 접근성 (aria, color 등), UX 패턴, 디자인 리뷰에 사용
 
-## Sources
+#### /agent-browser
+- AI 에이전트를 위한 Browser Automation 툴을 작동시키는 스킬 
+- 자연어 기반 E2E 테스트에 사용
 
-- [How Boris Cherny Uses Claude Code - Karo Zieminski](https://www.youtube.com/watch?v=BJjsfNO5JTo)
-- [Harness Engineering (OpenAI)](https://openai.com/index/harness-engineering/)
-- [Claude Skills (Anthropic)](https://claude.com/blog/skills)
-- [Agent Skills Standard](https://agentskills.io/home)
+#### /wrap
+- 리핏 프론트엔드 팀에서 제작한 스킬 
+- 현재 세션을 요약해 .claude/notes/ 디렉토리 아래에 개발일지를 추가
+- 기능 추가나 변경이 있으면 ./claude/docs/**/*.md 문서를 함께 수정
+
+## Skills와 함께하는 Workflow 설계
+
+위의 Skills는 개별적으로 사용해도 유용하지만, 정해진 틀 안에서 조합해 사용하면 효과가 더 좋은데요. 
+
+리핏 프론트엔드 팀에서는 다음과 같은 워크플로우를 정의해 두고 활용했어요.
+
+#### Workflow 
+1. 새로운 기능을 개발할 때는 SPEC.md를 작성하고, 이를 기반으로 Plan Mode 프롬프팅 진행
+2. /web-design-guidelines를 이용해 접근성과 UX 점검
+3. 기능 개발이 완료되면 /wrap 실행하고, 작성했던 SPEC.md는 삭제
+4. /agent-browser를 실행해 실제 동작을 테스팅
+
+[skills.sh](https://skills.sh)에서 다양한 스킬을 탐색해보고, 여러분만의 워크플로우를 설계해보세요!
+
+## Reference
+- [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering)
+- [Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)
+- [How I use Claude Code (Meta Staff Engineer Tips)](https://www.youtube.com/watch?v=mZzhfPle9QU)
+- [The Complete Guide to Building Skill for Claude.pdf](https://github.com/user-attachments/files/25497345/The-Complete-Guide-to-Building-Skill-for-Claude.pdf)
