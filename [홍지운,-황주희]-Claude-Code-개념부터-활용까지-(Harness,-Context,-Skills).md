@@ -19,21 +19,21 @@ Harness가 LLM이 행동할 수 있도록 만들어주는 실행 환경이라면
 #### Skills
 Harness가 실행을 담당하고, Context가 사고를 담당한다면, Skills는 반복적으로 수행되는 작업을 하나의 패턴으로 정리해두는 방식이에요. 
 
-일종의 함수처럼 동작한다고 생각해도 돼요. 반복되는 작업을 매번 새롭게 지시하지 않아도, Skills로 모듈화시켜 정리해두면 복잡한 시스템에서도 결과를 빠르게 만들어낼 수 있어요.
+일종의 함수처럼 동작한다고 생각해도 돼요. Skills로 반복되는 작업을 모듈화시켜 정리해두면, 매번 새롭게 지시하지 않고도 결과물을 빠르게 받아볼 수 있어요.
 
 <br/>
 
-## CLAUDE.md와 함께하는 Context 최적화
+## CLAUDE.md로 Context 최적화하기
 CLAUDE.md는 Claude Code가 세션을 시작할 때 항상 읽는 파일이에요. 
 
-코드베이스에 CLAUDE.md가 존재하면, 해당 파일의 내용을 자동으로 Context에 포함시키고 작업을 수행해요. 따라서 매번 동일한 규칙을 프롬프트에 반복해서 작성할 필요가 없고, 일종의 프로젝트 단위 영구 메모리처럼 동작해요.
+코드베이스에 CLAUDE.md가 존재하면, 해당 파일의 내용을 자동으로 Context에 포함시키고 작업을 수행해요. 덕분에 CLAUDE.md는 프로젝트 단위의 영구 메모리처럼 동작하고, 일관된 작업 기준을 유지하게 도와줘요.
 
-### CLAUDE.md는 가벼워야 한다
-앞에서 적재적소에 필요한 정보만을 선별해 Context에 넣는 게 중요하다고 했었는데요. 이 원칙은 CLAUDE.md에도 그대로 적용돼요.
+#### CLAUDE.md는 가볍게
+CLAUDE.md는 항상 로딩되는 파일이기 때문에, 가능한 한 가볍게 유지하는 것이 중요해요. 모든 정보를 한 곳에 몰아넣기 보다는, 프로젝트 전반에 공통으로 적용되는 최소한의 규칙만 담는 것이 좋아요.
 
-프로젝트 루트의 CLAUDE.md에는 프로젝트 전역적으로 적용되는 최소한의 규칙만 담고, 작업 단위로 달라질 수 있는 세부 맥락이나 일시적인 정보는 포함하지 않는 게 좋아요. 리핏 팀은 다음과 같이 CLAUDE.md를 관리하고 있어요.
-
+리핏 팀에서는 CLAUDE.md를 인덱스 파일처럼 활용하고 있어요. 모든 세부 내용을 직접 담기보다는, 필요한 문서로 연결해주는 목차 역할만 수행하도록 구성했어요.
 ```md
+<!-- CLAUDE.md의 일부 -->
 ### Reference Docs
 
 - [API Layer](.claude/docs/api-layer.md) — Orval codegen, custom fetch, token reissue
@@ -47,9 +47,8 @@ CLAUDE.md는 Claude Code가 세션을 시작할 때 항상 읽는 파일이에�
 - [Feature: Mobile](.claude/docs/features/mobile.md) — 모바일 녹음, Web Speech API
 ```
 
-문서 구조는 다음과 같아요.
-```
-CLAUDE.md                 
+```md             
+<!-- 프로젝트 문서 구조 -->
 .claude/
   docs/
     api-layer.md
@@ -60,15 +59,10 @@ CLAUDE.md
       dashboard.md
       record.md
       ...
+CLAUDE.md   
 ```
-구조의 핵심은 Context를 계층적으로 분리하는 것 전역 규칙은 항상 참조 가능
 
-기능별 문맥은 필요할 때만 참조
-
-변경 범위가 기능 단위로 한정됨
-
-이렇게 하면 문서 간 충돌 가능성이 줄어들고, 유지보수 비용이 낮아집니다.
-
+이렇게 설계하면 기본 Context는 항상 가볍게 유지하고, 특정 작업을 수행할 때만 필요한 세부 문서를 선택적으로 참조할 수 있어요. 또한, 불필요한 정보가 로드되지 않기 때문에 모델의 사고가 분산되는 것도 자연스럽게 방지할 수 있어요. Claude Code의 Best Practices가 더 궁금하시다면 [공식 문서](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md)를 참고해주세요.
 
 ## Skills
 리핏 팀에서는 ~개의 스킬을 사용하고 있어요.
