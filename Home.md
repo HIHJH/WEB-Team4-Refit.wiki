@@ -86,3 +86,14 @@ STAR 분석을 받지 않았다면 질문/답변/회고를 모두 수정할 수 
 <img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/70cd2319-d4e0-4a65-bf81-93f689ae4b09" />
 
 질문을 클릭하면 질문/답변/회고 내용을 조회할 수 있고, 해당 질문이 나왔던 면접 정보도 조회할 수 있습니다.
+
+### 트렌드 질문 모아보기
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/6b99d5fd-6bb7-4662-a4a0-1708d5a77786" />
+
+다른 유저들이 등록했던 질문들을 회사 정보를 제외하고 산업군/직군 별로 모아서 다시 볼 수 있습니다.
+
+### 스크랩
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/f868c6ec-f46a-4580-8264-38ad83924498" />
+
+면접 회고 과정에서 스크랩했던 질문들을 모아볼 수 있는 페이지입니다.   
+새로운 폴더를 생성하거나, 기존 스크랩 폴더를 삭제할 수 있습니다.
