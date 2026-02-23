@@ -10,6 +10,7 @@
 ## 기술 아티클 
 ### FE
 - [[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
+- [[ [황주희] PDF.js 기반 하이라이트 기능 설계하기 (Part 1) ]] <br>
 
 ### BE
 - [[ [송영범] S3 Presigned‐URL 무한 업로드 문제 ]]<br>
