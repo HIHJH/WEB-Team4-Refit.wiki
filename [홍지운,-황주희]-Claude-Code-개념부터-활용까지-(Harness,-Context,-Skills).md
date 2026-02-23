@@ -1,5 +1,62 @@
 human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 제약을 만드는 것은 어느정도의 불편함이 따릅니다. 규모가 충분히 커지지 않은 상황에서는 오버 엔지니어링이 될 수도 있고요. 하지만 agent의 입장에서는 제약이 구체적일수록 좋습니다. reasoning 능력과 context를 아낄 수 있고, 이는 더 좋은 아웃풋과 비용절감으로 이어집니다.
 
+
+알고 있었지만 다시 확인하는,
+- 속도보다 정확도가 총 비용을 줄인다. (Opus + Thinking 우선)
+- 어제의 한계가 오늘도 적용된다고 가정하지 마라. 모델이 빠르게 발전하므로 예전에 안 됐던 것도 지금은 될 수 있다. 주기적으로 다시 시도해보라. 
+
+---
+ 지금 바로 사용할 수 있는 Claude Code 팁
+
+ 1. CLAUDE.md를 팀의 기억으로 활용
+
+ Claude가 실수할 때마다 → CLAUDE.md에 추가
+ "Do not use var, always use const"
+ "Tests must pass before marking complete"
+ Git에 커밋해서 팀 전체가 공유하는 룰북으로 만드세요.
+
+ 2. Plan Mode를 먼저, 실행은 나중에
+
+ - Shift+Tab으로 Plan Mode 진입
+ - 계획이 완벽해질 때까지 반복 수정
+ - 확정 후 auto-accept edits 모드로 전환 → 빠른 구현
+
+ 3. Subagents를 역할별로 분리
+
+ 코드 리뷰: 스타일 체크 에이전트 + 버그 탐지 에이전트 + 히스토리 분석 에이전트
+ → 각자 독립적으로 실행 후 결과 취합
+
+ 4. Verification Loop (Boris가 "가장 중요한 것"이라 강조)
+
+ Claude에게 스스로 검증할 방법을 주세요:
+ CLAUDE.md에 추가:
+ - run: npm test
+ - run: npm run lint
+ - run: npm run build
+ → Claude가 오류를 보고 스스로 수정하는 루프
+
+ 5. Opus 모델 + Thinking 우선
+
+ "빠르지만 틀린 답 < 느리지만 맞는 답"
+
+ 속도보다 정확도가 총 비용을 줄입니다.
+
+ 6. 병렬 세션 활용
+
+ 여러 터미널에 Claude Code 세션을 동시에 띄워서 독립적인 작업을 병렬 처리.
+
+ 7. Beginner's Mindset 유지
+
+ "어제의 한계가 오늘도 적용된다고 가정하지 마라"
+
+ 모델이 빠르게 발전하므로, 예전에 안 됐던 것도 지금은 될 수 있습니다. 주기적으로 다시 시도해보세요.
+
+ ---
+ Sources:
+ - How Boris Cherny Uses Claude Code - Karo Zieminski
+ - Boris Cherny: How We Built Claude Code - Whatfinger
+ - Claude Code Talk - Medium
+
 ## 룰 
 - 26) Start Features in Plan Mode
   - Claude가 코드를 읽을 수는 있지만 수정할 수는 없음. 리스크를 줄여줌. 
