@@ -17,7 +17,7 @@
 
 [[기술적 도전 template]]
 </details>
-[[ [송영범] AWS S3 Presigned‐URL을 안전하게 사용하기 ]]
+[[ [송영범] S3 Presigned‐URL을 안전하게 사용하기 ]]
 <details open>
 <summary><b>위키와 학습정리</b></summary>
 [[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
