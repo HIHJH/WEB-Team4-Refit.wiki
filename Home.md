@@ -56,7 +56,7 @@
 내가 어려웠던 질문으로 스크랩한 질문들을 조회합니다.
 
 #### 나의 관심 직군에서 최근 나온 질문들
-<사진 예정>
+<img width="900" height="391" alt="image" src="https://github.com/user-attachments/assets/833d2a25-07a4-4027-8bb8-9e15c8abfcf8" />
 회원가입할 때 설정했던 관심 산업군과 직군에서 최근 나온 질문들을 조회합니다.
   
 
