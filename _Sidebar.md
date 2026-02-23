@@ -5,11 +5,9 @@
 <br>
 [[브랜치 전략]]
 
-## 개발 문서
+## 기술 아티클 
 ### FE
-<details open>
-<summary><b>기술 아티클</b></summary>
-</details>
+
 
 ### BE
 <details open>
