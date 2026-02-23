@@ -39,7 +39,15 @@ CLAUDE.md는 Claude Code가 모든 세션 시작 시 자동으로 읽는 파일�
 - [Styling](.claude/docs/styling.md) — Tailwind v4 color tokens, typography classes
 ```
 
-각 항목, 스펙들에대한 문서를 따로 뺴놓고 필요할 때만 불러와서 참조하게 하고있어요. 이렇게 하면 컨텍스트를 덮는 일종의 캐싱역항르 할수있어요. 루트에 있는 CLAUDE.md는 Table of Contents 처럼 사용하는거죠. 
+각 항목, 스펙들에대한 문서를 따로 뺴놓고 필요할 때만 불러와서 참조하게 하고있어요. 이렇게 하면 컨텍스트를 덮는 일종의 캐싱역할을 할수있어요. 루트에 있는 CLAUDE.md는 Table of Contents 처럼 사용하는거죠. 
+
+
+## Skills
+리핏 팀에서는 ~개의 스킬을 사용하고 있어요.
+agent-browser
+vercel-react-best-practices
+web-design-guidelines
+wrap
 
 
 ## Sources
