@@ -12,7 +12,7 @@
 - [[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
 
 ### BE
-- [[ [송영범] S3 Presigned‐URL 무한 업로드 문제 해결 ]]<br>
+- [[ [송영범] S3 Presigned‐URL 무한 업로드 문제 ]]<br>
 - [[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
 [[기술적 도전 template]] <br>
 [[학습 정리 template]] <br>
