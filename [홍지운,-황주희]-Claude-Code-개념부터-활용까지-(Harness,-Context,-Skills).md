@@ -1,139 +1,67 @@
-human-first workflow에서 초기부터 코딩 컨벤션, 폴더 구조 같은 제약을 만드는 것은 어느정도의 불편함이 따릅니다. 규모가 충분히 커지지 않은 상황에서는 오버 엔지니어링이 될 수도 있고요. 하지만 agent의 입장에서는 제약이 구체적일수록 좋습니다. reasoning 능력과 context를 아낄 수 있고, 이는 더 좋은 아웃풋과 비용절감으로 이어집니다.
+Claude Code 개념부터 활용까지: Harness, Context, Skills
+에이전트 협업에서 진짜 병목은 모델 성능이 아니라 컨텍스트 운영입니다.
+핵심은 간단합니다. 크게 지시하지 말고, 정확하게 제약하자.
 
+TL;DR
+속도보다 정확도가 총 비용을 줄입니다.
+Plan Mode로 먼저 설계하고, 실행은 나중에 합니다.
+[CLAUDE.md](app://-/index.html#)를 팀의 영구 메모리로 운영합니다.
+Verification Loop(test, lint, build)를 강제합니다.
+[AGENTS.md](app://-/index.html#)는 백과사전이 아니라 목차(TOC) 로 씁니다.
+Skills로 반복 업무를 표준화합니다.
+왜 “큰 AGENTS.md 하나”는 실패했나
+컨텍스트는 희소 자원이라, 거대한 문서는 중요한 정보까지 묻어버립니다.
+“다 중요함” 상태가 되면 에이전트는 로컬 패턴 매칭으로 흐릅니다.
+단일 문서는 금방 낡고, 유지보수 책임이 모호해집니다.
+검증 자동화(신선도, 커버리지, 소유권)와 연결하기 어렵습니다.
+그래서 운영 원칙은 이겁니다.
+AGENTS.md = 전체 목차, 상세는 필요할 때만 Lazy Load.
 
-알고 있었지만 다시 확인하는,
-- 속도보다 정확도가 총 비용을 줄인다. (Opus + Thinking 우선)
-- 어제의 한계가 오늘도 적용된다고 가정하지 마라. 모델이 빠르게 발전하므로 예전에 안 됐던 것도 지금은 될 수 있다. 주기적으로 다시 시도해보라. 
+팀에 바로 적용하는 운영 룰
+Start in Plan Mode
+계획이 통과되면 실행 모드로 전환
+작업 중 컨텍스트가 부풀면 /clear로 리셋
+세션 종료 전 [CLAUDE.md](app://-/index.html#) 업데이트
+코드 완료 기준은 “동작”이 아니라 “검증 통과”
+포맷/린트/테스트 자동화로 코드 품질 하한선 고정
+Verification Loop가 핵심인 이유
+에이전트에게 “정답을 맞혀라”보다 “스스로 검증해라”가 더 강합니다.
+[CLAUDE.md](app://-/index.html#)에 아래를 명시해두면 루프가 생깁니다.
 
----
- 지금 바로 사용할 수 있는 Claude Code 팁
+run: npm test
+run: npm run lint
+run: npm run build
+실패하면 수정, 다시 실행.
+이 루프가 품질과 재작업 비용을 같이 줄입니다.
 
- 1. CLAUDE.md를 팀의 기억으로 활용
+Skills: 반복 작업의 제품화
+Skills는 “프롬프트 재활용”이 아니라 업무 절차의 모듈화입니다.
 
- Claude가 실수할 때마다 → CLAUDE.md에 추가
- "Do not use var, always use const"
- "Tests must pass before marking complete"
- Git에 커밋해서 팀 전체가 공유하는 룰북으로 만드세요.
-
- 2. Plan Mode를 먼저, 실행은 나중에
-
- - Shift+Tab으로 Plan Mode 진입
- - 계획이 완벽해질 때까지 반복 수정
- - 확정 후 auto-accept edits 모드로 전환 → 빠른 구현
-
- 3. Subagents를 역할별로 분리
-
- 코드 리뷰: 스타일 체크 에이전트 + 버그 탐지 에이전트 + 히스토리 분석 에이전트
- → 각자 독립적으로 실행 후 결과 취합
-
- 4. Verification Loop (Boris가 "가장 중요한 것"이라 강조)
-
- Claude에게 스스로 검증할 방법을 주세요:
- CLAUDE.md에 추가:
- - run: npm test
- - run: npm run lint
- - run: npm run build
- → Claude가 오류를 보고 스스로 수정하는 루프
-
- 5. Opus 모델 + Thinking 우선
-
- "빠르지만 틀린 답 < 느리지만 맞는 답"
-
- 속도보다 정확도가 총 비용을 줄입니다.
-
- 6. 병렬 세션 활용
-
- 여러 터미널에 Claude Code 세션을 동시에 띄워서 독립적인 작업을 병렬 처리.
-
- 7. Beginner's Mindset 유지
-
- "어제의 한계가 오늘도 적용된다고 가정하지 마라"
-
- 모델이 빠르게 발전하므로, 예전에 안 됐던 것도 지금은 될 수 있습니다. 주기적으로 다시 시도해보세요.
-
- ---
- Sources:
- - How Boris Cherny Uses Claude Code - Karo Zieminski
- - Boris Cherny: How We Built Claude Code - Whatfinger
- - Claude Code Talk - Medium
-
-## 룰 
-- 26) Start Features in Plan Mode
-  - Claude가 코드를 읽을 수는 있지만 수정할 수는 없음. 리스크를 줄여줌. 
-- 27) 컨텍스트가 너무 많아지면 /clear로 초기화
-- 28) Persist before ending sessions.
-  - Session은 임시지만, CLAUDE.md는 permanent 함. 세션이 끝날 때는 CLAUDE.md를 항상 업데이트 시켜줘야 함.
-- 48) auto-format with posttool use. Never commit ugly codes.
-- Skills = recurring workflows
-- MD 구조를 잡고 난후에는 Commands/skills를 직접 타이핑 X. AI한태 전적으로 맡기기.
-- Spec First.
-- /chrome connects browser
-
-## 제일 중요한 것들 
-#### 컨텍스트 관리가 제일 중요하다
-#### Constraint 를 주는 게 중요
-#### 워크플로우 확립 -> CLAUDE.md 갱신 
-#### Lazy Load context. index at root pointing to subdirectory docs. Claude loads detail only when loaded
-#### MD에 Verification에 잘 주는 것이 중요함. Test, lint, type check 
-
-
-
-
-
-
-------------------------------------------------------------------------------------
-
-
-https://www.youtube.com/watch?v=BJjsfNO5JTo
-https://openai.com/index/harness-engineering/
-에서 괜찮은 내용들 건져왔음
-
-Context management is one of the biggest challenges in making agents effective at large and complex tasks.
-
-We tried the “one big [AGENTS.md⁠(opens in a new window)](https://agents.md/)” approach. It failed in predictable ways:
-
-Context is a scarce resource. A giant instruction file crowds out the task, the code, and the relevant docs—so the agent either misses key constraints or starts optimizing for the wrong ones.
-Too much guidance becomes non-guidance. When everything is “important,” nothing is. Agents end up pattern-matching locally instead of navigating intentionally.
-It rots instantly. A monolithic manual turns into a graveyard of stale rules. Agents can’t tell what’s still true, humans stop maintaining it, and the file quietly becomes an attractive nuisance.
-It’s hard to verify. A single blob doesn’t lend itself to mechanical checks (coverage, freshness, ownership, cross-links), so drift is inevitable.
-**So instead of treating AGENTS.md as the encyclopedia, we treat it as the table of contents.**
-
-
-In a human-first workflow, these rules might feel pedantic or constraining. With agents, they become multipliers: once encoded, they apply everywhere at once.
-
-
-
-
-Every skill consists of a required SKILL.md file and optional bundled resources:
-
-```
 skill-name/
 ├── SKILL.md (required)
-│   ├── YAML frontmatter metadata (required)
-│   │   ├── name: (required)
-│   │   ├── description: (required)
-│   │   └── compatibility: (optional, rarely needed)
-│   └── Markdown instructions (required)
-└── Bundled Resources (optional)
-    ├── scripts/          - Executable code (Python/Bash/etc.)
-    ├── references/       - Documentation intended to be loaded into context as needed
-    └── assets/           - Files used in output (templates, icons, fonts, etc.)
-```
+├── scripts/ (optional)
+├── references/ (optional)
+└── assets/ (optional)
+[SKILL.md](app://-/index.html#)는 두 가지가 전부입니다.
 
-#### SKILL.md (required)
+Frontmatter(YAML): name, description 중심
+Body(Markdown): 실제 실행 지침
+좋은 스킬은 길지 않습니다.
+언제 트리거되는지, 무엇을 보장하는지가 명확하면 됩니다.
 
-Every SKILL.md consists of:
+실무 적용 체크리스트
+ [CLAUDE.md](app://-/index.html#)에 코딩 규칙과 완료 기준 명시
+ Plan Mode 선행을 팀 기본값으로 설정
+ test/lint/build를 Verification Loop로 고정
+ [AGENTS.md](app://-/index.html#)를 TOC 구조로 개편
+ 반복 업무 2~3개를 Skill로 분리
+ 주 1회 “예전엔 안 됐던 시도” 재실험
+마지막 한 줄
+에이전트 협업은 “잘 시키는 기술”입니다.
+규칙을 문서화하고, 검증을 자동화하고, 컨텍스트를 아끼면 생산성은 자연스럽게 따라옵니다.
 
-- **Frontmatter** (YAML): Contains `name` and `description` fields (required), plus optional fields like `license`, `metadata`, and `compatibility`. Only `name` and `description` are read by Claude to determine when the skill triggers, so be clear and comprehensive about what the skill is and when it should be used. The `compatibility` field is for noting environment requirements (target product, system packages, etc.) but most skills don't need it.
-- **Body** (Markdown): Instructions and guidance for using the skill. Only loaded AFTER the skill triggers (if at all).
-
-
-
-
-
-
-https://www.youtube.com/watch?v=rcRS8-7OgBo
-https://claude.com/blog/skills
-2025년 claude가 만들어서 연말에 open standard (https://agentskills.io/home).
-
-
+Sources
+[How Boris Cherny Uses Claude Code - Karo Zieminski](https://www.youtube.com/watch?v=BJjsfNO5JTo)
+[Harness Engineering (OpenAI)](https://openai.com/index/harness-engineering/)
+[Claude Skills (Anthropic)](https://claude.com/blog/skills)
+[Agent Skills Standard](https://agentskills.io/home)
