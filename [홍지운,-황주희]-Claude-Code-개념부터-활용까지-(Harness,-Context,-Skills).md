@@ -1,3 +1,436 @@
+AI Agent는 강력한 도구이지만, 막상 직접 활용해보려고 하면 어디서부터 시작해야 할지 막막해지는데요. 리핏 프론트엔드 팀에서는 AI Agent 중 하나인 Claude Code를 도입해 실제 프로덕트 개발에 활용해보았습니다. 도입 과정에서 시행착오를 겪으며 나름의 노하우를 정립했고, 같은 고민을 하는 분들께 도움이 되고자 내용을 정리해보았습니다.
+
+
+## AI agents vs. AI assistants
+GitHub Copilot와 Claude Code의 차이는 무엇일까요? 
+AI 코딩 에이전트가 쏟아지는 하지만 도구를 설치한다고 생산성이 올라가지는 않습니다.
+**진짜 병목은 모델 성능이 아니라 "어떻게 시키느냐", 즉 컨텍스트 운영**에 있었습니다.
+
+이 글은 Claude Code를 팀 프로젝트에 도입하면서 체감한 세 가지 축 — **Harness**, **Context**, **Skills** — 을 중심으로, "에이전트를 잘 다루는 기술"을 공유합니다.
+
+---
+
+## 1. Claude Code란?
+
+Claude Code는 Anthropic이 만든 **터미널 기반 AI 코딩 에이전트**입니다.
+
+```
+터미널에서 직접 코드를 읽고, 편집하고, 빌드하고, 커밋합니다.
+IDE 플러그인이 아니라 CLI 도구이기 때문에 어떤 에디터에서든 동작합니다.
+```
+
+일반적인 AI 코드 어시스턴트와 다른 점은 **에이전트(Agent)** 라는 것입니다.
+
+| 특징 | 코드 어시스턴트 (Copilot 등) | 코딩 에이전트 (Claude Code) |
+|------|------|------|
+| 동작 방식 | 한 줄/한 블록 자동완성 | 태스크 단위로 자율 실행 |
+| 범위 | 현재 파일 중심 | 프로젝트 전체 탐색·편집 |
+| 도구 사용 | 없음 | 파일 읽기/쓰기, Bash, 검색, Git 등 |
+| 대화 | 단발성 | 멀티턴 — 계획 → 실행 → 검증 루프 |
+
+핵심 차이는 **자율성**입니다. "로그인 페이지 만들어줘"라고 하면 파일 구조를 탐색하고, 관련 코드를 읽고, 새 파일을 만들고, 테스트까지 돌립니다.
+
+---
+
+## 2. Harness: 에이전트에게 "울타리" 만들기
+
+### Harness Engineering이란?
+
+OpenAI가 제안한 개념으로, 에이전트가 **자유롭게 움직이되 벗어나면 안 되는 경계**를 설계하는 것입니다. 마치 말에 장착하는 마구(harness)처럼, 에이전트의 능력을 최대한 활용하되 방향을 잡아주는 틀입니다.
+
+```
+크게 지시하지 말고, 정확하게 제약하자.
+```
+
+### 왜 필요한가?
+
+에이전트에게 "알아서 해줘"라고 하면 벌어지는 일들:
+
+- **과잉 엔지니어링**: 요청하지 않은 리팩토링, 불필요한 추상화 추가
+- **컨텍스트 폭발**: 관련 없는 파일까지 읽다가 핵심을 놓침
+- **방향 이탈**: 의도와 다른 아키텍처 결정을 자체적으로 내림
+
+Harness는 이 문제를 **문서화된 규칙**과 **자동화된 검증**으로 해결합니다.
+
+### 실전 적용: Verification Loop
+
+에이전트에게 "정답을 맞혀라"보다 **"스스로 검증해라"**가 훨씬 강력합니다.
+
+우리 프로젝트에서는 `CLAUDE.md`에 검증 명령어를 명시해두었습니다:
+
+```bash
+pnpm dev          # Type-check then start Vite dev server
+pnpm build        # Type-check then production build
+pnpm lint         # Run ESLint
+```
+
+이렇게 해두면 에이전트가 코드를 작성한 뒤 **자동으로 lint와 type-check를 돌리고, 실패하면 스스로 수정**합니다. "동작하면 끝"이 아니라 "검증 통과가 끝"이 됩니다.
+
+### Plan Mode: 먼저 설계하고, 나중에 실행
+
+Claude Code에는 **Plan Mode**가 있습니다. 에이전트가 바로 코드를 쓰지 않고, 먼저 계획을 세워서 사람에게 승인을 받는 모드입니다.
+
+```
+사람: "Navbar에 프로필 아바타 추가해줘"
+에이전트 (Plan Mode):
+  1. src/designs/components/Navbar.tsx 읽기
+  2. 현재 프로필 표시 방식 파악
+  3. Avatar 컴포넌트 위치 확인
+  4. 변경 계획:
+     - 이름 텍스트 제거, 아바타만 표시
+     - 이니셜 폴백: bg-orange-400 + text-white
+     - hover/focus 스타일 추가
+  → 이대로 진행할까요?
+```
+
+이 패턴의 효과:
+- 잘못된 방향으로 코드가 수백 줄 쓰이는 것을 방지
+- 사람이 아키텍처 결정에 개입할 수 있음
+- **속도보다 정확도가 총 비용을 줄임**
+
+---
+
+## 3. Context: 에이전트의 "기억"을 설계하기
+
+### 컨텍스트는 희소 자원이다
+
+LLM의 컨텍스트 윈도우는 유한합니다. 에이전트에게 한 번에 모든 정보를 쏟아부으면 오히려 핵심을 놓칩니다.
+
+> "다 중요함" 상태가 되면 에이전트는 로컬 패턴 매칭으로 흐른다.
+
+### CLAUDE.md: 팀의 영구 메모리
+
+`CLAUDE.md`는 Claude Code가 **모든 세션 시작 시 자동으로 읽는 파일**입니다. 프로젝트의 규칙, 구조, 컨벤션을 담는 **팀의 영구 메모리**입니다.
+
+우리 프로젝트의 `CLAUDE.md`는 이런 내용을 담고 있습니다:
+
+```markdown
+## Architecture
+
+### Path Alias
+`@` maps to `/src` — use it for all internal imports.
+
+### Directory Layout
+src/
+  apis/           # API layer: Orval-generated code + custom fetch
+  features/       # Feature-specific UI logic, grouped by domain
+  designs/        # Design system: reusable components and SVG assets
+  pages/          # Page entry components (thin, delegate to features/)
+  ...
+
+### Styling
+Tailwind CSS v4. Custom tokens defined in `src/styles/color.css`:
+- Orange scale: `orange-050` through `orange-900`
+- Typography: `headline-l-bold`, `body-s-regular` 등
+```
+
+이 파일 하나로 에이전트는 매 세션마다:
+- **임포트 경로**를 `@/` 로 자동으로 잡고
+- **디자인 토큰**을 정확히 사용하고
+- **디렉토리 구조**에 맞춰 파일을 배치합니다
+
+`CLAUDE.md`가 없으면? 매번 "우리 프로젝트에서는 경로를 이렇게 쓰고..."라고 반복 설명해야 합니다.
+
+### 왜 "큰 문서 하나"는 실패하는가
+
+처음에는 모든 것을 하나의 큰 문서에 넣고 싶은 유혹이 있습니다. 하지만:
+
+- 거대한 문서는 **중요한 정보까지 묻어버림**
+- 단일 문서는 **금방 낡고**, 유지보수 책임이 모호해짐
+- 검증 자동화와 연결하기 어려움
+
+**해결: TOC(목차) 패턴 + Lazy Loading**
+
+```
+CLAUDE.md = 전체 목차 (항상 로드)
+  ↓ 필요할 때만 참조
+.claude/notes/2026-02-20-navbar-ux-improvements.md
+.claude/notes/2026-02-20-interview-calendar-ui.md
+```
+
+`CLAUDE.md`는 **한 줄 요약만** 남기고, 상세 내용은 별도 파일에 둡니다:
+
+```markdown
+## Session Notes
+
+- [navbar-ux-improvements (2026-02-20)](.claude/notes/2026-02-20-navbar-ux-improvements.md)
+  — Navbar polish: avatar-only profile, Lightning icon, w-6xl alignment
+- [interview-calendar-ui (2026-02-20)](.claude/notes/2026-02-20-interview-calendar-ui.md)
+  — CalendarFooter 빈 상태 아이콘+서브텍스트 추가
+```
+
+에이전트는 평소에는 한 줄 요약만 보다가, 관련 작업을 할 때 상세 노트를 열어봅니다. **컨텍스트를 아끼면서도 정보를 잃지 않는** 방법입니다.
+
+### 컨텍스트 로딩 구조
+
+Claude Code의 컨텍스트는 계층적으로 로드됩니다:
+
+```
+┌─────────────────────────────────┐
+│  System Prompt (항상 로드)        │
+├─────────────────────────────────┤
+│  CLAUDE.md (항상 로드)            │  ← 팀 규칙, 구조, 컨벤션
+├─────────────────────────────────┤
+│  Auto Memory (항상 로드)          │  ← 세션 간 자동 학습
+├─────────────────────────────────┤
+│  Session Notes (필요 시 로드)     │  ← TOC에서 참조된 상세 문서
+├─────────────────────────────────┤
+│  Skill Definitions (호출 시 로드) │  ← /command 실행 시
+└─────────────────────────────────┘
+```
+
+---
+
+## 4. Skills: 반복 작업의 제품화
+
+### Skills란?
+
+Skills는 "프롬프트 재활용"이 아니라 **업무 절차의 모듈화**입니다.
+
+자주 반복되는 작업 패턴을 `/command` 형태로 패키징해서, 누구나 같은 품질로 실행할 수 있게 만드는 것입니다.
+
+### Skill의 구조
+
+```
+.claude/skills/
+  skill-name/
+  ├── SKILL.md       # (필수) 이름, 설명, 실행 지침
+  ├── scripts/       # (선택) 자동화 스크립트
+  ├── references/    # (선택) 참고 문서
+  └── assets/        # (선택) 정적 리소스
+```
+
+`SKILL.md`의 핵심은 두 가지입니다:
+- **Frontmatter (YAML)**: `name`, `description` — 언제 이 스킬이 트리거되는지
+- **Body (Markdown)**: 실제 실행 지침 — 무엇을 보장하는지
+
+### 실제 프로젝트에서 사용 중인 Skills
+
+#### `/wrap` — 작업 마무리 자동화
+
+```yaml
+name: wrap
+description: >
+  Wrap up a completed task by documenting what was done into the project.
+```
+
+작업이 끝나면 `/wrap`을 실행합니다. 에이전트가 자동으로:
+
+1. 현재 세션의 대화를 분석해서 **핵심 패턴과 결정사항**을 추출
+2. `.claude/notes/YYYY-MM-DD-task-slug.md`에 노트 생성
+3. `CLAUDE.md`의 Session Notes에 한 줄 참조 추가
+
+이렇게 하면 다음 세션에서 에이전트가 이전 작업의 맥락을 자연스럽게 이어받습니다.
+
+실제 생성된 노트 예시:
+
+```markdown
+# Navbar UX Improvements — 2026-02-20
+
+## Summary
+Refactored the Navbar and related modal components for a more polished feel.
+Avatar-only profile, Lightning icon, w-6xl alignment, pastOnly date constraint.
+
+## Patterns & Conventions
+- **Asterisk pattern**: required field 표시 시 <span className="text-red-400">*</span>
+- **Avatar without name**: bg-orange-400 이니셜 폴백, hover:opacity-80
+- **Navbar content width**: mx-auto w-6xl로 DashboardLayout과 동일하게 정렬
+
+## Architectural Decisions
+- Nav layout: flex-1 spacer 방식으로 logo 좌측, actions 우측 배치
+```
+
+#### `/review-ui` — UI 가이드라인 자동 리뷰
+
+```yaml
+name: web-design-guidelines
+description: Review UI code for Web Interface Guidelines compliance.
+```
+
+UI 코드를 작성한 뒤 `/review-ui`를 실행하면, Vercel의 Web Interface Guidelines를 기준으로 접근성, UX 패턴, 인터랙션 품질을 자동으로 검사합니다.
+
+#### `vercel-react-best-practices` — React 성능 최적화 가이드
+
+React 컴포넌트를 작성하거나 리팩토링할 때 자동으로 활성화되어, 리렌더링 최적화, 번들 사이즈, Suspense 경계 설계 등을 가이드합니다.
+
+### 좋은 Skill의 조건
+
+좋은 스킬은 길지 않습니다. 핵심은 두 가지:
+
+1. **언제 트리거되는지**가 명확할 것
+2. **무엇을 보장하는지**가 명확할 것
+
+```yaml
+# 좋은 예: 트리거 조건과 보장이 명확
+description: >
+  Review UI code for Web Interface Guidelines compliance.
+  Use when asked to "review my UI", "check accessibility", "audit design".
+
+# 나쁜 예: 너무 모호
+description: >
+  Help with frontend development tasks.
+```
+
+---
+
+## 5. 팀에 도입할 때의 운영 룰
+
+### 기본 워크플로우
+
+```
+1. Plan Mode로 시작  ──→  계획을 먼저 세우고 승인받는다
+2. 실행 모드로 전환   ──→  승인된 계획대로 코드를 작성한다
+3. Verification Loop  ──→  lint/type-check/build로 자동 검증한다
+4. /clear로 리셋      ──→  컨텍스트가 부풀면 정리한다
+5. /wrap으로 마무리    ──→  세션 노트를 자동 생성한다
+```
+
+### Permission 설정으로 안전장치 만들기
+
+Claude Code는 명령 실행 전에 사용자 승인을 요청합니다. 자주 쓰는 안전한 명령은 미리 허용해둘 수 있습니다:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm tsc:*)",
+      "Bash(pnpm exec eslint:*)"
+    ]
+  }
+}
+```
+
+lint, type-check 같은 **읽기 전용 검증 명령은 자동 허용**, `git push`나 파일 삭제 같은 **위험한 명령은 매번 확인**. 이것이 Harness의 실체입니다.
+
+### 컨텍스트 관리 체크리스트
+
+| 항목 | 관리 방법 |
+|------|-----------|
+| 프로젝트 구조 | `CLAUDE.md`에 디렉토리 레이아웃 명시 |
+| 코딩 컨벤션 | `CLAUDE.md`에 임포트 순서, 경로 별칭, 스타일 규칙 |
+| 디자인 토큰 | `CLAUDE.md`에 color scale, typography 패턴 |
+| 작업 히스토리 | `.claude/notes/`에 세션 노트, `CLAUDE.md`에 TOC 참조 |
+| 반복 업무 | `.claude/skills/`에 Skill로 패키징 |
+
+---
+
+## 6. 실전 사례: Lookback 프로젝트에서의 Claude Code
+
+### 프로젝트 개요
+
+- **스택**: React 19 + TypeScript + Vite + Tailwind CSS v4
+- **상태 관리**: TanStack Query v5 (Suspense 기반)
+- **API**: Orval로 OpenAPI → React Query 코드 자동 생성
+- **라우팅**: React Router v7 Data Mode + 미들웨어 (인증/모바일 분기)
+
+### CLAUDE.md가 만든 차이
+
+**Before** — CLAUDE.md 없이 작업할 때:
+```
+사람: "새 페이지 추가해줘"
+에이전트: pages/ 폴더에 모든 로직을 넣은 거대한 컴포넌트 생성
+         상대 경로 import 사용
+         커스텀 색상값 하드코딩
+→ 수동 수정 필요
+```
+
+**After** — CLAUDE.md 도입 후:
+```
+사람: "새 페이지 추가해줘"
+에이전트: pages/에 얇은 래퍼 생성 (Suspense + URL 파라미터 추출)
+         features/ 에 실제 UI 로직 배치
+         @/ 경로 별칭 사용
+         orange-400, gray-100 등 디자인 토큰 활용
+→ 바로 머지 가능
+```
+
+### Feature 구조의 일관성 유지
+
+`CLAUDE.md`에 feature 조직 규칙을 명시한 덕분에, 에이전트가 새 feature를 추가할 때도 동일한 패턴을 따릅니다:
+
+```
+features/
+  retro/
+    _common/    ← 도메인 내 공유 컴포넌트/훅
+    _index/     ← 메인 섹션
+    details/    ← 세부 페이지
+    confirm/    ← 확인 페이지
+```
+
+이 패턴을 문서화하지 않았다면, 에이전트는 매번 다른 구조로 파일을 만들었을 것입니다.
+
+---
+
+## 7. 자주 하는 실수와 교훈
+
+### 실수 1: "다 알려주면 잘하겠지"
+
+컨텍스트를 많이 줄수록 좋다는 생각은 틀렸습니다. **필요한 것만 정확하게** 주는 것이 핵심입니다.
+
+```
+❌ 500줄짜리 CLAUDE.md
+✅ 50줄짜리 CLAUDE.md + 필요 시 참조되는 상세 노트
+```
+
+### 실수 2: Plan Mode 건너뛰기
+
+"간단한 작업인데 바로 시키자" → 에이전트가 예상과 다른 방향으로 수백 줄 작성 → 전부 되돌림.
+
+**비용을 줄이는 가장 확실한 방법은 Plan Mode를 기본값으로 설정하는 것**입니다.
+
+### 실수 3: 검증 없이 머지
+
+에이전트가 "완료했습니다"라고 해도, lint 에러나 타입 에러가 남아있을 수 있습니다. Verification Loop를 `CLAUDE.md`에 명시하면 에이전트가 스스로 검증하고 수정합니다.
+
+### 실수 4: 세션 간 학습을 방치
+
+오늘 발견한 패턴이 내일 사라집니다. `/wrap`으로 세션 노트를 남기면 에이전트의 "기억"이 누적됩니다.
+
+---
+
+## 8. 도입 체크리스트
+
+팀에 Claude Code를 도입할 때 순서대로 진행하면 됩니다:
+
+- [ ] **`CLAUDE.md` 작성** — 프로젝트 구조, 명령어, 코딩 컨벤션, 검증 명령어
+- [ ] **Plan Mode 선행**을 팀 기본값으로 설정
+- [ ] **Verification Loop 고정** — `lint`, `type-check`, `build`를 `CLAUDE.md`에 명시
+- [ ] **Permission 설정** — 안전한 명령은 자동 허용, 위험한 명령은 수동 확인
+- [ ] **반복 업무 2~3개를 Skill로 분리** — `/wrap`, `/review-ui` 등
+- [ ] **세션 노트 체계 구축** — `.claude/notes/` + CLAUDE.md TOC 패턴
+- [ ] **주 1회 "예전엔 안 됐던 시도" 재실험** — 모델은 계속 업데이트됨
+
+---
+
+## 9. 마무리
+
+에이전트 협업의 핵심은 한 문장으로 요약됩니다:
+
+> **규칙을 문서화하고, 검증을 자동화하고, 컨텍스트를 아끼면 생산성은 자연스럽게 따라온다.**
+
+Claude Code는 도구일 뿐입니다. 진짜 차이를 만드는 것은 **팀이 운영하는 방식** — Harness로 경계를 잡고, Context로 기억을 관리하고, Skills로 반복을 제거하는 것 — 입니다.
+
+---
+
+## Sources
+
+- [How Boris Cherny Uses Claude Code — Karo Zieminski](https://www.youtube.com/watch?v=BJjsfNO5JTo)
+- [Harness Engineering (OpenAI)](https://openai.com/index/harness-engineering/)
+- [Claude Code Documentation (Anthropic)](https://docs.anthropic.com/en/docs/claude-code)
+- [Claude Skills (Anthropic)](https://claude.com/blog/skills)
+- [Agent Skills Standard](https://agentskills.io/home)
+
+
+
+
+
+### 서론 
+Claude와 Claude Code는 무엇이 다를까요? Claude Code를 잘 쓰려면 어떻게 해야 할까요?
+
+### Claude와 Claude Code는 무엇이 다를까요? 
+
+
 에이전트 협업에서 진짜 병목은 모델 성능이 아니라 **컨텍스트 운영**입니다.  
 핵심은 간단합니다. **크게 지시하지 말고, 정확하게 제약하자.**
 
