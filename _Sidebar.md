@@ -16,9 +16,9 @@
 <summary><b>기술적 도전</b></summary>
 [[ [송영범] S3 Presigned‐URL을 안전하게 사용하기 ]]<br>
 [[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
-[[기술적 도전 template]]
-[[학습 정리 template]]
-[[트러블 슈팅 template]]
+[[기술적 도전 template]] <br>
+[[학습 정리 template]] <br>
+[[트러블 슈팅 template]] <br>
 </details>
 
 ## 팀 기록
