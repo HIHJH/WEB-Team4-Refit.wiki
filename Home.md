@@ -1,44 +1,10 @@
 <div align="center">
+  <br />
   <img width="200" src="https://github.com/user-attachments/assets/c0600c88-a8f7-4a80-8269-7ba1104ca3c0"/> 
   <br />
 
   ### 기억을 기록으로, 면접 복기 서비스 Refit
-
-  <p>
-    <a href="https://api.refit.my/swagger-ui/index.html">Swagger</a>
-    &nbsp; | &nbsp; 
-    <a href="https://jira.external-share.com/issue/433665/lookback">Jira Board</a>
-    &nbsp; | &nbsp;
-    <a href="https://www.figma.com/design/1bTgPqgo2ISeKo9rg0uXVY/-4%ED%8C%80--%EC%B5%9C%EC%A2%85%EC%82%B0%EC%B6%9C%EB%AC%BC-%ED%95%B8%EB%93%9C%EC%98%A4%ED%94%84?node-id=11706-13638&t=d15cAGb98gYZbypL-1">Figma</a>
-    &nbsp; | &nbsp; 
-    <a href="https://github.com/softeerbootcamp-7th/WEB-Team4-Refit/wiki">GitHub Wiki</a>
-  </p>
 </div>
-
-
-## 🎤 서비스 소개
-리핏은 면접 경험을 체계적으로 관리할 수 있도록 도와주는 면접 복기 서비스에요. 
-
-리핏 팀에서 22명의 취준생을 대상으로 유저 인터뷰를 시행한 결과, **'면접 복기를 제대로 하지 못해서 면접 경험이 유의미한 자산으로 남지 못하는'** 문제를 발견했어요.   
-이를 해결하기 위해 면접 복기를 세 단계로 구조화하고, 각 단계에 맞는 핵심기능을 설계했어요.
-<br/>
-
-<img alt="Screenshot 2026-01-30 at 2 17 15 PM" src="https://github.com/user-attachments/assets/f289d34a-25cf-49b7-9868-8abbc499a2c0" />
-
-### 면접 질답 기록 단계
-* 형식 고민 없이 글이나 음성으로 편하게 면접 내용을 입력하면, AI가 질문과 답변을 자동으로 분류해줘요.
-* 면접 질문이 자소서의 어느 부분에서 나왔는지 하이라이트로 표시해 서로 묶을 수 있어요.
-* 대면 면접 직후에도 편하게 기록할 수 있게 모바일 웹을 지원해요.
-
-### 면접 회고 기록 단계
-* 자동 분류된 질답에 개별 회고를 남길 수 있어요.
-* AI가 내 답변을 [STAR 기법](https://en.wikipedia.org/wiki/Situation,_task,_action,_result)으로 분석해, 부족한 점이 무엇인지 알려줘요.
-* 한 면접에 대한 전체적인 회고를 할 수 있게 [KPT 기법](https://techblog.woowahan.com/2677)을 지원해요.
-
-### 면접 데이터 재사용 단계
-* 내 면접 성과를 알기 쉽게 대시보드에서 차트와 그래프로 보여줘요.
-* 내 기록뿐만 아니라, 다른 유저들이 공유한 면접 질문도 확인할 수 있어요.
-<br/>
 
 ## 홈
 <img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/7591cf31-af43-4c23-a1cd-1db0b033f2fc" />
@@ -71,6 +37,48 @@
 ### 기록 확인 화면
 <img width="900" height="437" alt="image" src="https://github.com/user-attachments/assets/632c7401-289b-4358-83c7-6144d001765f" />
 
-내가 입력한 기록을 LLM을 통해 질문과 답변으로 분리합니다.
+내가 입력한 기록을 LLM을 통해 질문과 답변으로 분리합니다.   
 분리한 내용을 확인하고, 질문과 답변을 수정하거나, 새로운 질문/답변 기록을 추가할 수 있습니다.
 
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/8e1f43e6-b7c7-47d3-b849-f5267dad1c33" />
+
+내가 입력한 질문/답변 내용을 면접을 볼 때 제출했던 자기소개서 PDF 파일과 연결지을 수 있습니다.   
+질문/답변을 하나 선택하고, '자기소개서와 연결하기' 버튼을 클릭한 뒤 PDF 의 내용을 드래그하면 드래그한 내용과 질문 답변이 연결됩니다.
+
+### 회고 작성 화면
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/2a0142b8-a1c5-4440-9fe9-6932ab6a82f1" />
+
+회고하기 단계에서는 내가 작성한 질문/답변 내용에 대해 제대로 답변했는지 회고를 작성할 수 있습니다.   
+첫 화면에서 기록했던 내용에 회고와 관련된 내용이 있었다면 자동으로 해당 질문/답변에 대해 회고 내용도 변환되어 들어갑니다.
+
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/97b99b63-5c4b-44de-87cf-578152d4b963" />
+
+STAR 분석하기 버튼을 클릭하면 LLM 을 통해 나의 질문과 답변 내용을 기반으로 STAR 기법 분석 결과와 간단한 이유를 진단받을 수 있습니다.
+
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/0c0ec424-698e-41d2-9555-a20e0b418c29" />
+
+질문 카드의 우측 상단 스크랩 버튼을 클릭하면, 나의 질문, 답변 내용을 원하는 폴더에 스크랩 할 수 있습니다.   
+기본적으로는 '어려웠던 질문' 스크랩 폴더가 존재하고, 원하는 폴더를 자유롭게 추가하여 여러 스크랩 폴더에 동시에 저장하는 것도 가능합니다.   
+
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/c9d4655b-8cdc-47fc-b819-6431c590a5d5" />
+
+마지막으로 면접 전반적으로 KPT 기법의 회고를 진행할 수 있습니다.   
+이번 면접을 돌아보면서 좋았던 점, 아쉬웠던 점, 앞으로 어떻게 행동할 지 회고를 작성할 수 있습니다.
+
+## 내 면접 모아보기
+### 면접 탭
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/34a8bbed-4781-41af-ac27-40ab10fa3a29" />
+
+내가 회고중인 면접, 회고를 완료한 면접들을 모아볼 수 있는 화면입니다.   
+임시저장 영역에서는 회고중인 면접을 이어서 회고하거나, '전체보기' 버튼을 클릭하여 면접을 삭제할 수 있습니다.
+
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/f2a53ce2-de77-4e63-bf98-ccffcebd38a0" />
+
+복기를 완료한 면접을 클릭하면 내가 복기했던 면접의 질문/답변/회고 내용을 다시 조회할 수 있습니다.   
+STAR 분석을 받지 않았다면 질문/답변/회고를 모두 수정할 수 있고, STAR 분석을 받았다면 해당 질문/답변에 대해서는 회고만 수정할 수 있습니다.
+
+### 질문 탭
+<img width="900" height="477" alt="image" src="https://github.com/user-attachments/assets/abf85bfb-9bc9-4b8d-a6ae-45890f621f6a" />
+
+질문 탭에서는 내가 면접에서 받았던 질문들을 한번에 모아볼 수 있습니다.   
+상단 화면에서는 내가 자주 받은 질문 유형을 카테고리로 분류하여 조회할 수 있습니다.
