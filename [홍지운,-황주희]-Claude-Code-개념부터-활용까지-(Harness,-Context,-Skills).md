@@ -37,9 +37,14 @@ CLAUDE.md는 Claude Code가 모든 세션 시작 시 자동으로 읽는 파일�
 - [Routing & Auth Middleware](.claude/docs/routing.md) — React Router v7 middleware, auth session
 - [Design System](.claude/docs/design-system.md) — UI 컴포넌트 목록, SVG 에셋
 - [Styling](.claude/docs/styling.md) — Tailwind v4 color tokens, typography classes
+- [Feature: SignIn](.claude/docs/features/signin.md) — OAuth 팝업 플로우, 세션 상태 머신
+- [Feature: Dashboard](.claude/docs/features/dashboard.md) — 배너 상태, 약관 게이팅, 캘린더, 필터
+- [Feature: Record](.claude/docs/features/record.md) — 3단계 기록 플로우, 상태 머신, 자동저장
+- [Feature: Retro](.claude/docs/features/retro.md) — 질문별 회고 + KPT, STAR 분석, 스크랩
+- [Feature: Mobile](.claude/docs/features/mobile.md) — 모바일 녹음, Web Speech API
 ```
 
-각 항목, 스펙들에대한 문서를 따로 뺴놓고 필요할 때만 불러와서 참조하게 하고있어요. 이렇게 하면 컨텍스트를 덮는 일종의 캐싱역할을 할수있어요. 루트에 있는 CLAUDE.md는 Table of Contents 처럼 사용하는거죠. 
+위 예시에서 보듯이, 루트 CLAUDE.md는 설명서가 아니라 인덱스에 가깝습니다. 프로젝트 전반에 공통적으로 적용되는 원칙만 남겨두고, 실제 구현 세부 사항은 각 도메인 문서로 분리합니다. 이렇게 하면 다음과 같은 효과가 있습니다.
 
 
 ## Skills
