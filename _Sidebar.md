@@ -8,21 +8,7 @@
 ## 개발 문서
 ### FE
 <details open>
-<summary><b>기술적 도전</b></summary>
-
-[[기술적 도전 template]]
-</details>
-
-<details open>
-<summary><b>위키와 학습정리</b></summary>
-
-[[학습 정리 template]]
-</details>
-
-<details open>
-<summary><b>트러블슈팅</b></summary>
-
-[[트러블 슈팅 template]]
+<summary><b>기술 아티클</b></summary>
 </details>
 
 ### BE
