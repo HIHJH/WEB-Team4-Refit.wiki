@@ -18,8 +18,8 @@
 - EC2에 MySQL 직접 구동
 
 ### Swagger 작성 컨벤션
-- Controller 클래스: @Tag
-- Controller 메서드: @Operation(summary, description)
+- Controller 클래스: `@Tag`
+- Controller 메서드: `@Operation(summary, description)`
 - 가능한 주요 성공/에러 상태코드 명시
 
 ### 코드 포맷
@@ -86,9 +86,9 @@ public record ApiResponse<T>(
 ```
 
 ### 엔티티
-- NoArgsConstructor 의 접근제한자는 protected 로 한다.
-- 생성은 create() 정적 팩토리 메소드를 사용한다.
-- 엔티티의 기본값은 create() 메소드 안에서 작성한다.
+- `NoArgsConstructor` 의 접근제한자는 `protected` 로 한다.
+- 생성은 `create()` 정적 팩토리 메소드를 사용한다.
+- 엔티티의 기본값은 `create()` 메소드 안에서 작성한다.
 - 케이스에 따라 서로 다른 인스턴스를 생성하는 경우, 각각의 상황에 맞는 정적 팩토리 메소드를 정의한다.
 
 ### 유틸리티 클래스
@@ -111,13 +111,13 @@ public record ApiResponse<T>(
 ```
 
 ### Service 작성 룰
-@Transactional은 메서드마다 명시 (readOnly 포함)
+`@Transactional`은 메서드마다 명시 (readOnly 포함)
 엔티티가 있다면 조회 시 Id 대신 엔티티 기반 사용(문서 기준 룰)
 
 ### 어노테이션 순서
 1. Swagger
 2. Spring 관련
-3. Jakarta Persistence (@Entity, @Table 등)
+3. Jakarta Persistence (`@Entity`, `@Table` 등)
 4. Lombok
 5. 기타(로그 등)
 - 같은 그룹 내에서는 길이순
