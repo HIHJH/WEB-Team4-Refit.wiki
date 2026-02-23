@@ -1,4 +1,6 @@
 ## 1) 우리가 중요하게 생각하는 것
+<img width="500px" height="300px" alt="BE_Convention" src="https://github.com/user-attachments/assets/616f151b-80f8-4e52-a394-58fad332033d"/>
+
 ### 우선순위
 1. **프로젝트 완성도** (기능 구현)
 2. **프로젝트 안정성** (예외 처리)
