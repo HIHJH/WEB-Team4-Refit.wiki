@@ -64,6 +64,8 @@ CLAUDE.md
 
 이렇게 설계하면 기본 Context는 항상 가볍게 유지하면서, 특정 작업을 수행할 때만 필요한 세부 문서를 선택적으로 참조할 수 있어요. `/init` 명령어로 거대한 CLAUDE.md를 만들고, 점진적으로 분리해보세요. Claude Code의 Best Practices가 더 궁금하다면 [공식 문서](https://code.claude.com/docs/en/best-practices#write-an-effective-claude-md)를 참고해주세요.
 
+<br/>
+
 ## 유용한 Skills 소개
 리핏 프론트엔드 팀에서는 다음 Skills를 적극적으로 활용했어요.
 
@@ -80,6 +82,8 @@ CLAUDE.md
 - 현재 세션을 요약해 .claude/notes/ 디렉토리 아래에 개발일지를 추가
 - 기능 추가나 변경이 있으면 ./claude/docs/**/*.md 문서를 함께 수정
 
+<br/>
+
 ## Skills와 함께하는 Workflow 설계
 
 위의 Skills는 개별적으로 사용해도 유용하지만, 정해진 틀 안에서 조합해 사용하면 효과가 더 좋은데요. 
@@ -93,6 +97,8 @@ CLAUDE.md
 4. /agent-browser를 실행해 실제 동작을 테스팅
 
 [skills.sh](https://skills.sh)에서 다양한 스킬을 탐색해보고, 여러분만의 워크플로우를 설계해보세요!
+
+<br/>
 
 ## Reference
 - [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering)
