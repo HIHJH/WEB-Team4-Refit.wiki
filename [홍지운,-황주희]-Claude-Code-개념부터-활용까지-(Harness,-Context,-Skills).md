@@ -101,7 +101,7 @@ CLAUDE.md
 
 <br/>
 
-## Reference
+## 레퍼런스
 - [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering)
 - [Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - [How I use Claude Code (Meta Staff Engineer Tips)](https://www.youtube.com/watch?v=mZzhfPle9QU)
