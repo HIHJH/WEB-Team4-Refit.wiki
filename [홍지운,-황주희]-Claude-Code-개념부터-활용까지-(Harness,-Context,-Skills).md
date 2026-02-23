@@ -94,7 +94,7 @@ CLAUDE.md
 #### Workflow 
 1. 새로운 기능을 개발할 때는 SPEC.md를 작성하고, 이를 기반으로 Plan Mode 프롬프팅 진행
 2. /web-design-guidelines를 이용해 접근성과 UX 점검
-3. 기능 개발이 완료되면 /wrap 실행하고, 작성했던 SPEC.md는 삭제
+3. 기능 개발이 완료되면 /wrap을 실행하고, 작성했던 SPEC.md는 삭제
 4. /agent-browser를 실행해 실제 동작을 테스팅
 
 [skills.sh](https://skills.sh)에서 다양한 스킬을 탐색해보고, 여러분만의 워크플로우를 설계해보세요!
