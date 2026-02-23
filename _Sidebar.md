@@ -9,17 +9,14 @@
 
 ## 기술 아티클 
 ### FE
-[[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
+- [[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
 
 ### BE
-<details open>
-<summary><b>기술적 도전</b></summary>
-[[ [송영범] S3 Presigned‐URL을 안전하게 사용하기 ]]<br>
-[[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
+- [[ [송영범] S3 Presigned‐URL을 안전하게 사용하기 ]]<br>
+- [[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
 [[기술적 도전 template]] <br>
 [[학습 정리 template]] <br>
 [[트러블 슈팅 template]] <br>
-</details>
 
 ## 팀 기록
 <details open>
