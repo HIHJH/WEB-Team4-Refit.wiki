@@ -7,7 +7,7 @@
 
 ## 기술 아티클 
 ### FE
-[[[홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
+[[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
 
 ### BE
 <details open>
