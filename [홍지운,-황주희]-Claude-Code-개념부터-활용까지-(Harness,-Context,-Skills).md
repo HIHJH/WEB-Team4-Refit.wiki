@@ -98,4 +98,4 @@ CLAUDE.md
 - [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering)
 - [Best Practices for Claude Code](https://code.claude.com/docs/en/best-practices)
 - [How I use Claude Code (Meta Staff Engineer Tips)](https://www.youtube.com/watch?v=mZzhfPle9QU)
-- [The Complete Guide to Building Skill for Claude.pdf](https://github.com/user-attachments/files/25497345/The-Complete-Guide-to-Building-Skill-for-Claude.pdf)
+- [The-Complete-Guide-to-Building-Skill-for-Claude.pdf](https://github.com/user-attachments/files/25497345/The-Complete-Guide-to-Building-Skill-for-Claude.pdf)
