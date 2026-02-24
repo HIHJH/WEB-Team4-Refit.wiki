@@ -110,7 +110,7 @@ private DecodedJwt decode(String encodedJwt, DecodedJwtType expectedType, ErrorC
 1. **요청 A**가 검증을 통과하고, 새 토큰을 발급받기 위해 기존 토큰을 Redis에서 삭제합니다.
 2. 미세한 차이로 뒤따라오던 **요청 B**는 기존 토큰으로 검증을 시도합니다. 
 3. 이미 요청 A에 의해 토큰이 지워졌으므로 저장소에서 찾을 수 없습니다.
-4. 서버는 이를 **"누군가 이미 사용된(지워진) 토큰으로 접근했다 = 토큰이 탈취되었다"**로 간주해 예외(`RefreshTokenTheftException`)를 던지고 모든 기기의 로그아웃을 유발합니다.
+4. 서버는 이를 **누군가 이미 사용된(지워진) 토큰으로 접근했다 = 토큰이 탈취되었다**로 간주해 예외(`RefreshTokenTheftException`)를 던지고 모든 기기의 로그아웃을 유발합니다.
 
 ### 4.1 애플리케이션 레벨의 로컬 락(ReentrantLock) 도입
 다중 요청이 동시에 토큰 갱신 로직을 타지 못하도록 팀에서 공통으로 구현해둔 `ConcurrentHashMap`과 `ReentrantLock` 기반의 유틸리티 클래스인 `KeyLockUtil`을 적용했습니다.
