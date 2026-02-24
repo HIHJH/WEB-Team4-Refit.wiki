@@ -78,6 +78,8 @@
   - 이런 문제를 근본적으로 해결하기 위해 파일의 존재 여부를 서버가 S3에 직접 확인하도록 하였습니다.
 
 ### 변경 코드
+
+**"InterviewService.java"**
 ```java
 @Transactional
 public PdfFilePresignResponse createPdfUploadUrl(Long interviewId) {
@@ -113,6 +115,33 @@ public void deletePdf(Long interviewId) {
     //interview.updatePdfResourceKey(null);
 
 }
+```
+
+**"S3Util.java"**
+```java
+@Component
+@RequiredArgsConstructor
+public class S3Util {
+
+    // 생략
+
+    // 파일의 존재 여부를 S3에 직접 확인
+    public boolean existsByResourceKey(String resourceKey) {
+        try {
+            s3Client.headObject(HeadObjectRequest.builder()
+                    .bucket(s3Property.bucket())
+                    .key(resourceKey)
+                    .build());
+            return true;
+        } catch (NoSuchKeyException e) {
+            return false;
+        } catch (S3Exception e) {
+            if (e.statusCode() == 404) return false;
+            throw e;
+        }
+    }
+}
+
 ```
 
 ### 관련 PR
