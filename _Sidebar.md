@@ -11,6 +11,7 @@
 ### FE
 - [[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
 - [[ [황주희] PDF.js 기반 하이라이트 기능 설계하기 (Part 1) ]] <br>
+- [[ [황주희] PDF.js 기반 하이라이트 안정화하기 ‐ 렌더링과 네트워크 이슈 해결 (Part 2) ]] <br>
 
 ### BE
 - [[ [송영범] S3 Presigned‐URL 무한 업로드 문제 ]]<br>
