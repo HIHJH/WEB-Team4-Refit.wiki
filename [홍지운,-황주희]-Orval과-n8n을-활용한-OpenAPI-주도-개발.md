@@ -11,7 +11,8 @@
 <img height="250" alt="Screenshot 2026-02-24 at 8 44 49 PM" src="https://github.com/user-attachments/assets/b3541a59-ac64-4fdc-a228-6ec4bc5f4206" />
 
 
-이 상태에서 API 스펙을 손코딩으로 옮기게 되면, 사람이 Op[enAPI  JSON을 작성해야 하고, 필드 이름이나 타입을 하나씩 확인하면서 작성해야 해요. 명세가 조금만 바뀌어도 다시 수정해야 하고, 사람이 개입하는 만큼 오타나 구조 누락이 발생할 가능성도 높아집니다. 결국 “계약을 명확히 하기 위해 만든 OpenAPI”가 또 다른 수작업의 대상이 되어버리는 거죠.
+이 상태에서 API 스펙을 손코딩으로 옮기게 되면, 명세가 조금만 변경
+사람이 Op[enAPI  JSON을 작성해야 하고, 필드 이름이나 타입을 하나씩 확인하면서 작성해야 해요. 명세가 조금만 바뀌어도 다시 수정해야 하고, 사람이 개입하는 만큼 오타나 구조 누락이 발생할 가능성도 높아집니다. 결국 “계약을 명확히 하기 위해 만든 OpenAPI”가 또 다른 수작업의 대상이 되어버리는 거죠.
 
 
 리핏 팀은 이 문제를 해결하기 위해 Workflow Automation을 도와주는 n8n이라는 툴을 이용해 Notion -> Google Vertex Chat Model -> GitHub Create 
