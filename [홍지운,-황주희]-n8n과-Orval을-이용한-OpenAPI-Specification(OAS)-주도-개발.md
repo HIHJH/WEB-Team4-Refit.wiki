@@ -9,6 +9,7 @@
 <img height="300" alt="Gemini_Generated_Image_48qsjp48qsjp48qs (1)" src="https://github.com/user-attachments/assets/c4dbd960-2d86-48ed-98e8-f396a50c8766" />
 </p>
 
+<br/>
 
 ## API 명세를  OpenAPI Specification (OAS)로 변환
 첫 단계는 자연어로 기록되어 있는 API 명세를 구조화하는 작업이에요. 리핏 팀에서는 첫 째주에 기획 회의를 하며 API 명세를 문서화하는 과정을 거쳤는데요. DB 설계와 API 형식은 토론을 통해 어느 정도 합의가 되었지만, 아직 백엔드 구현은 완료되지 않은 상태였어요. 즉, 어떤 엔드포인트가 필요하고 요청과 응답이 어떤 형태여야 하는지는 정해졌지만, 실제 서버는 존재하지 않는 상황이었죠.
