@@ -30,7 +30,7 @@ n8n은 여러 서비스와 API를 노드 형태로 연결해 자동화된 워크
 
 #### 꿀팁 
 - n8n을 로컬 환경에서 Docker로 실행하면, Notion과 같은 외부 서비스의 Webhook을 바로 받을 수 없어요. 외부에서 접근 가능한 주소가 필요하기 때문에, ngrok 같은 터널링 툴을 통해 별도로 처리해야 해요.
-- https://github.com/ryanpei/n8n-hosting/tree/main/google-cloud-run 에는 n8n을 Google Cloud Run에 배포할 수 있도록 구성된 Terraform 코드가 정리되어 있어요. 로컬 Docker 환경에서 테스트하는 것보다 Cloud 환경에 배포하는 편이 Webhook 설정이나 외부 연동 테스트 측면에서 훨씬 수월해요.
+- https://github.com/ryanpei/n8n-hosting/tree/main/google-cloud-run 은 n8n을 Google Cloud Run에 배포할 수 있도록 구성된 Terraform 코드가 정리되어 있어요. 로컬 Docker 환경에서 테스트하는 것보다 Cloud 환경에 배포하는 편이 Webhook 설정이나 외부 연동 테스트 측면에서 훨씬 수월해요.
 
 
 ## OpenAPI를 React Hooks로 변환 
