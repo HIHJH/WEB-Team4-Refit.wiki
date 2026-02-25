@@ -13,7 +13,7 @@ PDF.js 동작 원리와 구조 설계는 [[PART 1] PDF.js 기반 하이라이트
 
 <br/>
 
-## 1. PDF 화질 개선하기 (Retina Display)
+## 1. 고해상도 환경에서 PDF Canvas 영역 화질 개선하기 (Retina Display)
 
 |BEFORE|AFTER|
 |------|-----|
@@ -28,7 +28,7 @@ PDF.js 동작 원리와 구조 설계는 [[PART 1] PDF.js 기반 하이라이트
  - Drawing Buffer (`canvas.width/height`): Canvas가 실제로 그릴 수 있는 **픽셀의 개수**. 도화지의 해상도
  - Display Size (`canvas.style.width/height`): CSS 상에서 화면에 보이는 크기
 
-그리고 **DPR(Device Pixel Ratio)** 이라는 개념도 이때 제대로 이해하게 됐습니다.
+그리고 **기기 픽셀 비율 DPR(Device Pixel Ratio)** 이라는 개념도 이때 제대로 이해하게 됐습니다.
 <img width="500" height="auto" alt="image" src="https://github.com/user-attachments/assets/efec6c8f-c22b-4e69-ad53-8221a05f1fb5" />
 
 DPR=2인 Retina Display에서 CSS 1px은 물리적 **2×2 = 4 물리 픽셀**에 해당합니다.
