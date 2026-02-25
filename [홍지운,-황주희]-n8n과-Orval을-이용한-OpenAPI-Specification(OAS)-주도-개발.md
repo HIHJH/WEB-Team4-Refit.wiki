@@ -19,7 +19,9 @@
 n8n은 여러 서비스와 API를 노드(Node) 형태로 연결해 자동화된 워크플로우를 구성할 수 있는 오픈소스 도구예요. 클릭 몇 번으로 "입력 → 가공 → 출력" 흐름을 시각적으로 설계할 수 있어서, 반복 작업을 자동화하거나 서로 다른 시스템을 연결할 때 유용해요.
 
 <br/>
+<p align="center">
 <img height="250" alt="Screenshot 2026-02-24 at 8 44 49 PM" src="https://github.com/user-attachments/assets/b3541a59-ac64-4fdc-a228-6ec4bc5f4206" />
+</p>
 <br/>
 
 리핏 프론트엔드 팀은 n8n을 활용해 Notion -> Google Vertex Chat Model -> GitHub으로 이어지는 워크플로우를 구성했어요. Notion에 정리된 API 명세를 가져와 AI 모델을 통해 OpenAPI 형식으로 변환하고, 그 결과를 GitHub에 파일로 생성하도록 자동화한 거예요.
