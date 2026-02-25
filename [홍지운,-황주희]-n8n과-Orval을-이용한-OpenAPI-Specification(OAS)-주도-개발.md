@@ -26,6 +26,14 @@ n8n은 여러 서비스와 API를 노드 형태로 연결해 자동화된 워크
 
 리핏 프론트엔드 팀은 n8n을 활용해 Notion -> Google Vertex Chat Model -> GitHub으로 이어지는 워크플로우를 구성했어요. Notion에 정리된 API 명세를 Vertex Chat Model을 통해 OAS로 변환하고, 그 결과를 GitHub에 파일로 생성하도록 자동화 했어요.
 
+상세 워크플로우는 다음과 같아요.
+
+1. 워크플로우 트리거: n8n에서 자동화 워크플로우를 호출해요.
+2. 데이터 추출: Notion API를 활용하여 자연어로 작성된 노션 API 명세 문서를 정형화된 JSON 데이터로 추출해요.
+3. OAS 생성: 추출된 JSON을 Gemini LLM에 전달하여 표준화된 OpenAPI Specification(OAS) 파일을 생성해요.
+4. CI/CD 연동: 생성된 OAS 파일을 GitHub 저장소에 Push하여 명세를 업데이트해요.
+
+
 이렇게 구성함으로써 자연어 명세가 수정되면 동일한 워크플로우를 재실행하는 것만으로 최신 OpenAPI 스펙을 생성할 수 있었고, 개발 생산성도 크게 향상되었어요. 또한, 백엔드 API가 구현된 이후에는 n8n 대신 Java 코드에서 springdoc-openapi로 OAS를 추출해 사용했어요.
 
 #### 꿀팁 
@@ -68,5 +76,3 @@ Orval이 MSW Hooks (위 코드에서는 ~Handler)도 함께 생성해주기 때�
 
 setupWorker(...)에 등록한 Handler 호출 한 줄만 제거하면 해당 API는 즉시 실서버로 붙고, 나머지 API는 그대로 Mock 상태를 유지해요. 전체 전환이 필요할 때도 Mocking 초기화 코드만 비활성화하면 되어서, 코드 변경 범위와 리스크를 최소화할 수 있었어요.
 
-
-##
