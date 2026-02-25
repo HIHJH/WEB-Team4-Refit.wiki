@@ -5,7 +5,9 @@
 <br/>
 <br/>
 
+<p align="center">
 <img height="300" alt="Gemini_Generated_Image_48qsjp48qsjp48qs (1)" src="https://github.com/user-attachments/assets/c4dbd960-2d86-48ed-98e8-f396a50c8766" />
+</p>
 
 
 ## API 명세를  OpenAPI Specification (OAS)로 변환
