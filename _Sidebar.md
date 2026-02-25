@@ -10,6 +10,7 @@
 ## 기술 아티클 
 ### FE
 - [[ [홍지운, 황주희] Claude Code 개념부터 활용까지 (Harness, Context, Skills)]] <br>
+- [[ [홍지운, 황주희] n8n과 Orval을 이용한 OpenAPI Specification(OAS) 주도 개발 ]] <br/>
 - [[ [홍지운, 황주희] 코드 스플리팅을 통한 초기 로딩 속도 최적화 ]] <br>
 - [[ [홍지운, 황주희] React Router 기반 라우팅 처리 ]] <br>
 - [[ [황주희] PDF.js 기반 하이라이트 기능 설계하기 (Part 1) ]] <br>
