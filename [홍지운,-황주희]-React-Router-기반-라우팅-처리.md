@@ -72,7 +72,7 @@ export const handleAuthRouting = async (_args, next) => {
 
 앱 초기 진입 시에는 라우트 가드, 레이아웃, 사용자 정보 조회 등 여러 지점에서 인증 상태 확인이 동시에 발생할 수 있기 때문에, validateAuthOnce() 내부에서 진행 중인 요청 Promise(in-flight)를 캐싱하여 동일한 reissue 요청을 공유하도록 했습니다.
 
-```
+```tsx
 const validateAuthOnce = async (): Promise<AuthSessionStatus> => {
   const sessionStatus = getAuthSessionStatus()
 
