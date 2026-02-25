@@ -147,7 +147,7 @@ useEffect(() => {
 
 #### 이 패턴은 fetch AbortController 이용
 <p>이 이전 비동기 작업을 정리하고 새 작업을 시작하는 패턴은 PDF.js에 한정된 것이 아닙니다. React에서 비동기를 다룰 때 반복적으로 등장하는 범용 패턴입니다</p>
-<ul>
+
 - `fetch` 요청 취소 → `AbortController`
 - 타이머 정리 → `clearTimeout`
 - 이벤트 리스너 해제 → `removeEventListener`
