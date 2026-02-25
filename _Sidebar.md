@@ -18,7 +18,7 @@
 ### BE
 - [[ [권찬] 질문 카테고리 분석을 위한 클러스터링 로직 설계 과정 ]] <br>
 - [[ [송영범] S3 Presigned‐URL 무한 업로드 문제 ]]<br>
-- [[ [송영범] WebClient vs RestClient 성능 비교 ]]<br>
+- [[ [송영범] 의도하지 않은 DB 커넥션 점유하는 현상을 발견 및 해결 과정 ]]<br>
 - [[ [이장안] VectorDB 도입 트러블슈팅: 객체지향적 Repository 인터페이스 설계 및 구현체 작성 ]]<br>
 - [[ [이장안] Spring Security 없이 완성하는 OAuth2 기반 JWT 인증 아키텍처 ]]<br>
 
