@@ -27,7 +27,7 @@ Spring Data JPA와 유사하게 동작하도록 CRUD 및 유사도 검색 메서
 - **공통 쿼리 매핑**: 도메인 엔티티(`V`)를 Qdrant 통신 규약인 `PointStruct`로 변환하여 API 호출
 - **Payload 변환**: `Map<String, Object>` 형태의 데이터를 Qdrant의 `JsonWithInt` 구조로 변환하는 유틸리티 메서드 도입
 
-하지만, 이 계층만으로는 Qdrant가 고유하게 요구하는 `PointId`(UUID 혹은 Unsigned Integer만 지원)와 우리 도메인의 ID(`K`) 간의 변환 정책을 강제할 수 없었습니다. 따라서 이를 하위 클래스에 위임하는 **템플릿 메서드 패턴(Template Method Pattern)**을 사용했습니다.
+하지만, 이 계층만으로는 Qdrant가 고유하게 요구하는 `PointId`(UUID 혹은 Unsigned Integer만 지원)와 우리 도메인의 ID(`K`) 간의 변환 정책을 강제할 수 없었습니다. 따라서 이를 하위 클래스에 위임하는 템플릿 메서드 패턴(Template Method Pattern)을 사용했습니다.
 
 ```java
 // 하위 클래스에 타입 변환 책임을 위임하는 추상 메서드
