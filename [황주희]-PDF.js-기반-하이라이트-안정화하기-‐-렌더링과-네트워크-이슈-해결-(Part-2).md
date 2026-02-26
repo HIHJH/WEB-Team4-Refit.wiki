@@ -171,8 +171,6 @@ presigned URL 요청 → 발급 → PDF 다운로드(⏳느림⏳) → PDF.js �
 
 면접 회고 중에 PDF를 열 때마다 로딩을 기다려야 한다면, 회고 작성과 이력서 확인을 오가는 핵심 흐름이 끊깁니다.
 
-[이미지: 캐싱 없이 매번 전체 반복 vs 캐싱 후 즉시 렌더링 시퀀스 다이어그램]
-
 ## PDF.js 내부 캐싱은 어디까지인가?
 먼저 확인한 것은 PDF.js가 내부적으로 뭘 캐싱하고 있는지였습니다.
 
@@ -207,8 +205,6 @@ void fetch(downloadInfo.downloadUrl)
   })
 ```
 
-[이미지: Presigned URL(유효기간 5분) → fetch → Blob → Object URL → React Query 캐시 흐름도. URL은 만료돼도 데이터는 남아있다]
-
 ```
 [첫 번째 접근]
 presigned URL 발급 → PDF 다운로드(느림⏳) → Blob → Object URL → 캐시 저장
@@ -222,7 +218,7 @@ presigned URL 발급 → PDF 다운로드(느림⏳) → Blob → Object URL →
 #### 알게 된 것: Object URL은 GC 대상이 아닙니다.
 - `URL.createObjectURL()`로 생성한 **Object URL은 명시적으로 `URL.revokeObjectURL()`을 호출하기 전까지 Blob에 대한 참조를 유지**하며, 가비지 컬렉션 대상이 아닙니다. 즉, revoke하지 않으면 PDF Blob 데이터가 브라우저 메모리에 계속 남아있습니다.
 - 캐시 무효화 시점이나 컴포넌트 최종 언마운트 시점에 `revokeObjectURL()`을 호출해야 합니다.
-- React Query 캐시의 라이프사이클에 연동하여, 캐시 항목이 제거될 때 자동으로 revoke하는 구조를 만들었습니다.
+- React Query 캐시의 라이프사이클에 연동하여, PDF를 해제할 때 자동으로 revoke하는 구조를 만들었습니다.
 
 > 📎 <a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static">MDN — URL.createObjectURL()</a> | <a href="https://developer.mozilla.org/en-US/docs/Web/API/URL/revokeObjectURL_static">MDN — URL.revokeObjectURL()</a></p>
 
@@ -285,7 +281,7 @@ const cancelDownload = () => {
 
 ## 마무리
 
-Part 2에서 다룬 각 문제는 기술적으로는 서로 다른 영역이지만, 접근 관점은 동일했습니다. "사용자가 면접 복기에 집중할 수 있도록, 기술적인 불편함을 없앤다."
+Part 2에서 다룬 각 문제는 기술적으로는 서로 다른 영역이지만, 접근 관점은 동일했습니다. "사용자가 면접 복기에 집중할 수 있도록 UX를 개선한다."
 이번 작업들의 에러 디버깅은 쉽지 않았지만, 사용성이 개선되어 뿌듯한 경험이었습니다.
 
 > 📎 **참고 자료**
