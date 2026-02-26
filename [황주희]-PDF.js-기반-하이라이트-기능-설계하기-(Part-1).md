@@ -193,7 +193,7 @@ PDF.js는 **페이지 단위로 데이터를 가져옵니다.** 수십 페이지
 
 ## Viewport
 
-하이라이트 좌표가 줌할 때 어긋나는 문제를 겪으면서, PDF 좌표계와 브라우저 좌표계가 완전히 다르다는 것을 알게 됐습니다.
+PDF 좌표계는 브라우저 좌표계가 다르게 설정되어 있어 변환이 필요합니다.
 
 ```
 PDF 좌표계(좌하단 원점, Y축 위로) vs 브라우저 좌표계(좌상단 원점, Y축 아래로)
@@ -228,7 +228,7 @@ PDF.js의 Canvas + TextLayer 위에 **HighlightLayer를 추가**하여 3층 구�
 
 ### pending과 saved: 상태 분리하기
 
-이 흐름에서 핵심적인 설계 결정은 **하이라이트 상태를 pending과 saved로 분리**한 것입니다.
+이 흐름에서 핵심적인 결정은 **하이라이트 상태를 pending과 saved로 분리**한 것입니다.
 
 ```tsx
 export function HighlightLayer({ savedRects, pendingRects, onSavedRectClick }: HighlightLayerProps) {
